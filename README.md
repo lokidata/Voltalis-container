@@ -8,7 +8,7 @@ This project is a fork of [zaosoula/ha-addons](https://github.com/zaosoula/ha-ad
 
 The bridge can be used to monitor consumption and enable/disable devices from Voltalis in your Home Assistant setup.
 
-[![CI](https://github.com/lokidata/Voltalis-container/actions/workflows/ci.yml/badge.svg)](https://github.com/lokidata/Voltalis-container/actions/workflows/ci.yml)
+[![CI](https://github.com/lokidata/Voltalis-container/actions/workflows/publish-image.yml/badge.svg)](https://github.com/lokidata/Voltalis-container/actions/workflows/publish-image.yml)
 [![CodeQL](https://github.com/lokidata/Voltalis-container/actions/workflows/codeql.yml/badge.svg)](https://github.com/lokidata/Voltalis-container/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/lokidata/Voltalis-container/badge)](https://scorecard.dev/viewer/?uri=github.com/lokidata/Voltalis-container)
 

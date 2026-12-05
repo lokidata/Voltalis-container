@@ -1,0 +1,36 @@
+name: Release
+
+# A v1.2.3 tag creates the GitHub release with generated notes.
+# The image for the same tag is built by publish-image.yml.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions: {}
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The tag must match the version in package.json.
+      - name: Check the tag matches the version in package.json
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          js=$(sed -n 's/^  "version": "\(.*\)",/\1/p' package.json | head -1)
+          [ "$TAG" = "v$js" ] || { echo "tag $TAG, package.json $js: bump it first"; exit 1; }
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          pre=""; case "$TAG" in *-*) pre="--prerelease";; esac
+          gh release create "$TAG" --repo "$REPO" --verify-tag --generate-notes --title "$TAG" $pre
